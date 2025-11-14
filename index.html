@@ -1,67 +1,867 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="el">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAP Garland, LLC</title>
+  <title>NEDOK MANAGEMENT SERVICES LTD - Επαγγελματικές Υπηρεσίες Διαχείρισης</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="NEDOK MANAGEMENT SERVICES LTD - Υπηρεσίες διαχείρισης, back-office και επιχειρηματικής υποστήριξης στη Λεμεσό, Κύπρος."
+  />
+
+  <!-- Google Font -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
   <style>
-    body {
-      font-family: Arial, sans-serif;
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      background-color: #f0f0f0;
-      color: #333;
     }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #020617;
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Navigation */
     header {
-      background-color: #003366;
-      color: white;
-      padding: 30px 20px;
-      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.97);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 14px rgba(15, 23, 42, 0.8);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
     }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #38bdf8;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      padding-bottom: 0.15rem;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s ease, color 0.2s ease;
+      color: #e5e7eb;
+    }
+
+    .nav-links a:hover {
+      border-color: #38bdf8;
+      color: #f9fafb;
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 3.2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.4rem;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: 2.5rem;
+      color: #f9fafb;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-text h1 span {
+      color: #38bdf8;
+    }
+
+    .hero-text p {
+      margin-bottom: 1.6rem;
+      color: #cbd5f5;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      background: rgba(56, 189, 248, 0.18);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 0.9rem;
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.7rem 1.5rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+        background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at top, #38bdf8, #0ea5e9 40%, #0369a1 100%);
+      color: #0b1120;
+      box-shadow: 0 12px 35px rgba(56, 189, 248, 0.55);
+      border: 1px solid rgba(15, 23, 42, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 48px rgba(56, 189, 248, 0.75);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: #e5e7eb;
+    }
+
+    .btn-outline:hover {
+      background: rgba(15, 23, 42, 0.9);
+      border-color: #38bdf8;
+      color: #f9fafb;
+    }
+
+    .hero-meta {
+      font-size: 0.85rem;
+      color: #9ca3af;
+      margin-top: 0.9rem;
+    }
+
+    .hero-image-wrap {
+      position: relative;
+    }
+
+    .hero-main-img {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.9);
+      border: 1px solid rgba(37, 99, 235, 0.5);
+    }
+
+    .hero-float {
+      position: absolute;
+      right: -12px;
+      bottom: -20px;
+      width: 47%;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 55px rgba(15, 23, 42, 0.95);
+      border: 2px solid #020617;
+      background: #020617;
+    }
+
+    /* Section base */
     section {
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 0 20px;
+      padding: 2.7rem 1.5rem;
     }
-    h1, h2 {
-      color: #003366;
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
     }
-    .contact {
-      background: #fff;
-      padding: 20px;
-      border-left: 5px solid #003366;
-      margin-top: 30px;
-    }
-    footer {
-      background-color: #003366;
-      color: white;
+
+    .section-title {
       text-align: center;
-      padding: 15px;
-      margin-top: 50px;
+      margin-bottom: 2rem;
+    }
+
+    .section-title h2 {
+      font-size: 1.9rem;
+      margin-bottom: 0.3rem;
+      color: #f9fafb;
+    }
+
+    .section-title p {
+      color: #9ca3af;
+      font-size: 0.95rem;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.7rem;
+    }
+
+    .service-card {
+      background: radial-gradient(circle at top, #020617 0, #020617 55%, #020617 100%);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 16px 45px rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(30, 64, 175, 0.6);
+      padding: 1.3rem 1.4rem 1.5rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease,
+        border-color 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 60px rgba(15, 23, 42, 1);
+      border-color: rgba(56, 189, 248, 0.9);
+    }
+
+    .service-title {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #f9fafb;
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      color: #e5e7eb;
+      margin-bottom: 0.6rem;
+    }
+
+    .service-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    /* Projects / visual section */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.7rem;
+    }
+
+    .project-card {
+      background: radial-gradient(circle at top, #020617 0, #020617 55%, #020617 100%);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 16px 45px rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(30, 64, 175, 0.6);
+      padding: 1.2rem 1.3rem 1.4rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease,
+        border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 60px rgba(15, 23, 42, 1);
+      border-color: rgba(56, 189, 248, 0.8);
+    }
+
+    .project-img {
+      height: 180px;
+      overflow: hidden;
+      border-radius: 14px;
+      margin-bottom: 0.8rem;
+    }
+
+    .project-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.98;
+      transition: transform 0.6s ease, opacity 0.3s ease;
+    }
+
+    .project-card:hover .project-img img {
+      transform: scale(1.05);
+      opacity: 1;
+    }
+
+    .project-title {
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: #f9fafb;
+    }
+
+    .project-meta {
+      font-size: 0.9rem;
+      color: #d1d5db;
+    }
+
+    /* Band */
+    .band {
+      background-image: url('https://avatars.mds.yandex.net/get-altay/4456415/2a00000178daa6a90a26a6b1442a766164df/XXL_height');
+      background-size: cover;
+      background-position: center;
+      padding: 3.2rem 1.5rem;
+      margin-top: 2.4rem;
+      border-radius: 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.95);
+    }
+
+    .band::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        130deg,
+        rgba(15, 23, 42, 0.94),
+        rgba(30, 64, 175, 0.86),
+        rgba(56, 189, 248, 0.8)
+      );
+    }
+
+    .band-inner {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+      color: #f9fafb;
+      text-align: center;
+    }
+
+    .band-inner h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .band-inner p {
+      font-size: 0.95rem;
+      max-width: 700px;
+      margin: 0.2rem auto 0;
+      color: #e5e7eb;
+    }
+
+    /* About */
+    .about {
+      background: radial-gradient(circle at top, #020617 0, #020617 55%, #020617 100%);
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    .about-text h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.6rem;
+      color: #f9fafb;
+    }
+
+    .about-text p {
+      color: #e5e7eb;
+      font-size: 0.95rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .about-highlight {
+      padding: 1rem 1.2rem;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.98);
+      font-size: 0.9rem;
+      color: #e5e7eb;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+    }
+
+    .about-highlight strong {
+      color: #38bdf8;
+    }
+
+    .about-card {
+      background: radial-gradient(circle at top, #020617 0, #020617 55%, #020617 100%);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.95);
+      border: 1px solid rgba(30, 64, 175, 0.7);
+    }
+
+    .about-card-img {
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .about-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.98;
+    }
+
+    .about-card-body {
+      padding: 1rem 1.2rem 1.2rem;
+    }
+
+    /* Contact */
+    .contact {
+      background: #020617;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .contact-card {
+      background: radial-gradient(circle at top, #020617 0, #020617 55%, #020617 100%);
+      border-radius: 18px;
+      box-shadow: 0 20px 55px rgba(15, 23, 42, 0.98);
+      padding: 1.5rem;
+      font-size: 0.95rem;
+      border: 1px solid rgba(148, 163, 184, 0.75);
+    }
+
+    .contact-card h3 {
+      margin-bottom: 0.6rem;
+      font-size: 1.1rem;
+      color: #f9fafb;
+    }
+
+    .contact-card p {
+      margin-bottom: 0.4rem;
+      color: #e5e7eb;
+    }
+
+    .contact-label {
+      font-weight: 600;
+      color: #38bdf8;
+    }
+
+    .contact-form {
+      background: radial-gradient(circle at top, #020617 0, #020617 55%, #020617 100%);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 55px rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(148, 163, 184, 0.75);
+    }
+
+    .contact-form form {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      margin-bottom: 0.2rem;
+      display: block;
+      color: #e5e7eb;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.85);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease,
+        background 0.2s ease;
+      background: rgba(15, 23, 42, 0.98);
+      color: #f9fafb;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #9ca3af;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.4);
+      background: rgba(15, 23, 42, 1);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* Footer */
+    footer {
+      background: #020617;
+      border-top: 1px solid rgba(148, 163, 184, 0.7);
+      padding: 1rem 1.5rem 1.5rem;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding-top: 1.7rem;
+      }
+
+      .hero-text h1 {
+        font-size: 2.1rem;
+      }
+
+      .hero-float {
+        display: none;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+
+      .band {
+        margin-top: 2.2rem;
+      }
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>CAP Garland, LLC</h1>
-    <p>Private Investment Fund</p>
+    <nav class="nav">
+      <div class="logo">NEDOK MANAGEMENT SERVICES LTD</div>
+      <div class="nav-links">
+        <a href="#accueil">Αρχική</a>
+        <a href="#services">Υπηρεσίες</a>
+        <a href="#projets">Λύσεις</a>
+        <a href="#about">Σχετικά</a>
+        <a href="#contact">Επικοινωνία</a>
+      </div>
+    </nav>
   </header>
 
-  <section>
-    <h2>About Us</h2>
-    <p>CAP Garland, LLC is a Washington-based private investment fund focused on delivering value through diversified investment strategies.</p>
+  <!-- Hero -->
+  <main id="accueil">
+    <section class="hero">
+      <div class="hero-text">
+        <div class="badge">Επαγγελματικές υπηρεσίες διαχείρισης • Λεμεσός</div>
+        <h1>
+          Ολοκληρωμένες <span>management & back-office</span> λύσεις
+        </h1>
+        <p>
+          Η NEDOK MANAGEMENT SERVICES LTD προσφέρει υπηρεσίες διαχείρισης,
+          διοικητική υποστήριξη και οργανωτικές λύσεις για επιχειρήσεις που
+          δραστηριοποιούνται στην Κύπρο και διεθνώς.
+        </p>
 
-    <h2>Contact</h2>
-    <div class="contact">
-      <p><strong>Address:</strong> 915 W 2nd Ave, Spokane, WA 99201</p>
-      <p><strong>Email:</strong> <a href="mailto:ryanberg@capgarland.shop">ryanberg@capgarland.shop</a></p>
-      <p><strong>Phone:</strong> (509) 822-3850</p>
-    </div>
-  </section>
+        <div class="hero-actions">
+          <a href="#services">
+            <button class="btn btn-primary">Δείτε τις υπηρεσίες</button>
+          </a>
+          <a href="#contact">
+            <button class="btn btn-outline">Ζητήστε ενημέρωση</button>
+          </a>
+        </div>
+
+        <p class="hero-meta">
+          Βαλαωρίτου 4B, 3021 Λεμεσός, Κύπρος • NEDOK MANAGEMENT SERVICES LTD
+        </p>
+      </div>
+
+      <div class="hero-image-wrap">
+        <div class="hero-main-img">
+          <img
+            src="https://img.freepik.com/free-photo/modern-equipped-computer-lab_23-2149241226.jpg?semt=ais_hybrid&w=740"
+            alt="Γραφείο και υποδομές NEDOK MANAGEMENT SERVICES LTD"
+          />
+        </div>
+        <div class="hero-float">
+          <img
+            src="https://miro.medium.com/v2/resize:fit:1358/1*fD3ABSASSa3xPVZuvk2ooQ.jpeg"
+            alt="Ομάδα σε επιχειρηματική συνάντηση"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="section-inner">
+        <div class="section-title">
+          <h2>Υπηρεσίες</h2>
+          <p>Υποστήριξη επιχειρήσεων, από την καθημερινή λειτουργία μέχρι τη στρατηγική.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <h3 class="service-title">Διοικητική & back-office υποστήριξη</h3>
+            <p class="service-desc">
+              Οργάνωση εγγράφων, διαδικασιών και ροών εργασίας, ώστε η ομάδα σας
+              να επικεντρώνεται στον πυρήνα της δραστηριότητάς της.
+            </p>
+            <span class="service-tag">Back-office</span>
+          </article>
+
+          <article class="service-card">
+            <h3 class="service-title">Επιχειρησιακή διαχείριση έργων</h3>
+            <p class="service-desc">
+              Παρακολούθηση εργασιών, συντονισμός ομάδων και reporting, για
+              έργα που παραδίδονται έγκαιρα και με σαφή εικόνα προόδου.
+            </p>
+            <span class="service-tag">Project management</span>
+          </article>
+
+          <article class="service-card">
+            <h3 class="service-title">Υποστήριξη compliance & διαδικασιών</h3>
+            <p class="service-desc">
+              Βοήθεια στη διαμόρφωση και τήρηση εσωτερικών διαδικασιών,
+              πολιτικών και βασικών εταιρικών απαιτήσεων.
+            </p>
+            <span class="service-tag">Processes & compliance</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual / solutions -->
+    <section id="projets">
+      <div class="section-inner">
+        <div class="section-title">
+          <h2>Περιοχές δραστηριοποίησης</h2>
+          <p>Ψηφιακό περιβάλλον, σύγχρονη υποδομή και ανθρώπινη προσέγγιση.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-img">
+              <img
+                src="https://img.freepik.com/free-photo/modern-equipped-computer-lab_23-2149241226.jpg?semt=ais_hybrid&w=740"
+                alt="Σύγχρονο γραφείο και υπολογιστικά συστήματα"
+              />
+            </div>
+            <h3 class="project-title">Ψηφιακό περιβάλλον εργασίας</h3>
+            <p class="project-meta">
+              Υποστήριξη σε ψηφιακές πλατφόρμες, εργαλεία συνεργασίας και
+              οργανωμένες υποδομές πληροφορικής.
+            </p>
+          </article>
+
+          <article class="project-card">
+            <div class="project-img">
+              <img
+                src="https://avatars.mds.yandex.net/get-altay/4456415/2a00000178daa6a90a26a6b1442a766164df/XXL_height"
+                alt="Επιχειρηματικό κέντρο στη Λεμεσό"
+              />
+            </div>
+            <h3 class="project-title">Επιχειρηματικό κέντρο Λεμεσού</h3>
+            <p class="project-meta">
+              Παρουσία σε έναν από τους πιο δυναμικούς επιχειρηματικούς κόμβους
+              της Κύπρου, με πρόσβαση σε διεθνείς αγορές.
+            </p>
+          </article>
+
+          <article class="project-card">
+            <div class="project-img">
+              <img
+                src="https://miro.medium.com/v2/resize:fit:1358/1*fD3ABSASSa3xPVZuvk2ooQ.jpeg"
+                alt="Ομάδα διαχείρισης έργων"
+              />
+            </div>
+            <h3 class="project-title">Υποστήριξη ομάδων & συνεργατών</h3>
+            <p class="project-meta">
+              Συνεργασία με διοικήσεις, managers και εξωτερικούς συνεργάτες
+              για καθημερινή και στρατηγική υποστήριξη.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band -->
+    <section class="band">
+      <div class="band-inner">
+        <h3>Αξιόπιστος συνεργάτης στη Λεμεσό</h3>
+        <p>
+          Με έδρα τη Λεμεσό, η NEDOK MANAGEMENT SERVICES LTD προσφέρει σταθερή
+          υποστήριξη σε εταιρείες που χρειάζονται δομημένες υπηρεσίες
+          management και back-office στην Κύπρο.
+        </p>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about">
+      <div class="section-inner">
+        <div class="section-title">
+          <h2>Σχετικά με την NEDOK</h2>
+          <p>Εστίαση στην οργάνωση, τη συνέχεια και τη διαφάνεια.</p>
+        </div>
+
+        <div class="about-content">
+          <div class="about-text">
+            <h3>Υποστήριξη με ξεκάθαρη εικόνα</h3>
+            <p>
+              Στόχος μας είναι να έχετε ξεκάθαρη εικόνα για τις διαδικασίες,
+              τις προτεραιότητες και την καθημερινή λειτουργία της επιχείρησής σας.
+              Αναλαμβάνουμε τα πρακτικά, ώστε εσείς να εστιάζετε στην ανάπτυξη.
+            </p>
+            <p>
+              Από μικρές ομάδες μέχρι πιο σύνθετες δομές, η NEDOK MANAGEMENT
+              SERVICES LTD προσαρμόζει τον τρόπο συνεργασίας στις πραγματικές
+              ανάγκες σας.
+            </p>
+
+            <div class="about-highlight">
+              <strong>Διεύθυνση:</strong><br />
+              Βαλαωρίτου, 4B<br />
+              3021, Λεμεσός, Κύπρος
+              <br /><br />
+              <strong>Εταιρεία:</strong> NEDOK MANAGEMENT SERVICES LTD<br />
+              <strong>Τομέας:</strong> Υπηρεσίες διαχείρισης & επιχειρηματική υποστήριξη
+            </div>
+          </div>
+
+          <div class="about-card">
+            <div class="about-card-img">
+              <img
+                src="https://img.freepik.com/free-photo/modern-equipped-computer-lab_23-2149241226.jpg?semt=ais_hybrid&w=740"
+                alt="Γραφειακό περιβάλλον"
+              />
+            </div>
+            <div class="about-card-body">
+              <h3 style="font-size: 1rem; margin-bottom: 0.3rem;">
+                Δομημένες διαδικασίες, ανθρώπινη προσέγγιση
+              </h3>
+              <p style="font-size: 0.9rem; color: #e5e7eb;">
+                Συνδυάζουμε τυποποιημένες διαδικασίες με ευελιξία στην
+                καθημερινή συνεργασία, ώστε η υποστήριξη να είναι
+                αποτελεσματική και πρακτική.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+      <div class="section-inner">
+        <div class="section-title">
+          <h2>Επικοινωνία</h2>
+          <p>Πείτε μας τι χρειάζεται η δική σας επιχείρηση.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Στοιχεία επικοινωνίας</h3>
+            <p>
+              <span class="contact-label">Εταιρεία:</span>
+              NEDOK MANAGEMENT SERVICES LTD
+            </p>
+            <p>
+              <span class="contact-label">Email:</span>
+              <a href="mailto:sales@quaveroe.shop">sales@quaveroe.shop</a>
+            </p>
+            <p>
+              <span class="contact-label">Τηλέφωνο:</span>
+              <a href="tel:+35795682283">+357 95 68 22 83</a>
+            </p>
+            <p>
+              <span class="contact-label">Διεύθυνση:</span><br />
+              Βαλαωρίτου, 4B<br />
+              3021, Λεμεσός, Κύπρος
+            </p>
+            <p style="margin-top: 0.7rem; font-size: 0.9rem;">
+              Στο μήνυμά σας μπορείτε να αναφέρετε το μέγεθος της ομάδας,
+              τον τύπο δραστηριότητας και σε ποια σημεία χρειάζεστε
+              περισσότερη υποστήριξη.
+            </p>
+          </div>
+
+          <div class="contact-form">
+            <!-- Στατικό φόρμαρι (θα χρειαστεί σύνδεση με server για αποστολή) -->
+            <form>
+              <div class="form-group">
+                <label for="name">Όνομα / Εταιρεία</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="Το όνομά σας ή το όνομα της εταιρείας"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="you@example.com"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="message">Μήνυμα</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  placeholder="Περιγράψτε σύντομα την επιχείρηση και το είδος υποστήριξης που χρειάζεστε..."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                Αποστολή μηνύματος
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    &copy; 2025 CAP Garland, LLC. All rights reserved.
+    <div class="footer-inner">
+      <span>© <span id="year"></span> NEDOK MANAGEMENT SERVICES LTD. Όλα τα δικαιώματα διατηρούνται.</span>
+      <span>Υπηρεσίες διαχείρισης • Λεμεσός, Κύπρος</span>
+    </div>
   </footer>
+
+  <script>
+    // Αυτόματη ενημέρωση έτους
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
